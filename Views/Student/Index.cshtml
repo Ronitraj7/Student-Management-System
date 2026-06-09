@@ -1,0 +1,67 @@
+﻿@model List<StudentManagementSystem.Models.Student>
+
+<h3 class="fw-bold mb-3">📊 Student Performance</h3>
+
+@if (TempData["msg"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["msg"]
+    </div>
+}
+
+@if (Model.Any())
+{
+    <div class="alert alert-secondary">
+        <strong>Class Subject Averages</strong><br />
+        Math: @Model.Average(s => s.Math).ToString("0.00") |
+        Science: @Model.Average(s => s.Science).ToString("0.00") |
+        English: @Model.Average(s => s.English).ToString("0.00")
+    </div>
+}
+
+<a asp-action="Create" class="btn btn-success btn-sm mb-3">
+    ➕ Add Student
+</a>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No students added yet.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Math</th>
+                <th>Science</th>
+                <th>English</th>
+                <th>Average</th>
+                <th>Percentage</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.Name</td>
+                    <td>@s.Course</td>
+                    <td>@s.Math</td>
+                    <td>@s.Science</td>
+                    <td>@s.English</td>
+                    <td>@s.Average.ToString("0.00")</td>
+                    <td>@s.Percentage.ToString("0.00")%</td>
+                    <td>
+                        <span class="badge @(s.Result == "PASS" ? "bg-success" : "bg-danger")">
+                            @s.Result
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
